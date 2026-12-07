@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Snippets" xml:space="preserve"><value>Сниппеты кода</value></data>
+  <data name="Nav_Interview" xml:space="preserve"><value>Подготовка к собесу</value></data>
+  <data name="Nav_Export" xml:space="preserve"><value>Экспорт JSON</value></data>
+  <data name="Nav_Import" xml:space="preserve"><value>Импорт</value></data>
+  <data name="Footer_Right" xml:space="preserve"><value>Личная база сниппетов и вопросов для собеседований</value></data>
+
+  <data name="Snippets_Heading" xml:space="preserve"><value>База сниппетов кода</value></data>
+  <data name="Snippets_Subtitle" xml:space="preserve"><value>Сохраняйте, ищите, закрепляйте и копируйте готовые фрагменты C#, SQL, JavaScript и DevOps.</value></data>
+  <data name="Snippets_NewBtn" xml:space="preserve"><value>+ Новый сниппет</value></data>
+  <data name="Stat_TotalSnippets" xml:space="preserve"><value>Всего сниппетов</value></data>
+  <data name="Stat_Pinned" xml:space="preserve"><value>Закреплено</value></data>
+  <data name="Stat_QuickCopies" xml:space="preserve"><value>Копирований</value></data>
+  <data name="Filter_SearchSnippets" xml:space="preserve"><value>Поиск по названию, коду, описанию или тегу...</value></data>
+  <data name="Filter_AllLanguages" xml:space="preserve"><value>Все языки</value></data>
+  <data name="Filter_AllTags" xml:space="preserve"><value>Все теги</value></data>
+  <data name="Filter_PinnedOnly" xml:space="preserve"><value>Только закреплённые</value></data>
+
+  <data name="Card_Pinned" xml:space="preserve"><value>Закреплён</value></data>
+  <data name="Card_Edit" xml:space="preserve"><value>Изменить</value></data>
+  <data name="Card_Delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Card_Copy" xml:space="preserve"><value>Копировать</value></data>
+  <data name="Card_CopiedPrefix" xml:space="preserve"><value>Скопировано</value></data>
+  <data name="Empty_SnippetsTitle" xml:space="preserve"><value>По фильтру ничего не найдено</value></data>
+  <data name="Empty_SnippetsDesc" xml:space="preserve"><value>Сбросьте фильтры или добавьте новый сниппет.</value></data>
+  <data name="Empty_AddFirstSnippet" xml:space="preserve"><value>+ Добавить сниппет</value></data>
+
+  <data name="Interview_Heading" xml:space="preserve"><value>Карточки к собеседованию</value></data>
+  <data name="Interview_Subtitle" xml:space="preserve"><value>Повторяйте ключевые вопросы по C#, .NET, EF Core, SQL и Web на английском или русском.</value></data>
+  <data name="Interview_NewBtn" xml:space="preserve"><value>+ Новый вопрос</value></data>
+  <data name="Stat_TotalCards" xml:space="preserve"><value>Всего карточек</value></data>
+  <data name="Stat_Mastered" xml:space="preserve"><value>Изучено</value></data>
+  <data name="Stat_ToReview" xml:space="preserve"><value>Повторить</value></data>
+  <data name="Filter_SearchInterview" xml:space="preserve"><value>Поиск по вопросам и ответам...</value></data>
+  <data name="Filter_AllTopics" xml:space="preserve"><value>Все темы</value></data>
+  <data name="Filter_AllLevels" xml:space="preserve"><value>Все уровни</value></data>
+  <data name="Filter_AllProgress" xml:space="preserve"><value>Любой статус</value></data>
+  <data name="Interview_ShowAnswer" xml:space="preserve"><value>Показать ответ</value></data>
+  <data name="Interview_HideAnswer" xml:space="preserve"><value>Скрыть ответ</value></data>
+  <data name="Status_ToReview" xml:space="preserve"><value>Повторить</value></data>
+  <data name="Status_Learning" xml:space="preserve"><value>В процессе</value></data>
+  <data name="Status_Mastered" xml:space="preserve"><value>Изучено</value></data>
+  <data name="Empty_InterviewTitle" xml:space="preserve"><value>Карточки не найдены</value></data>
+  <data name="Empty_InterviewDesc" xml:space="preserve"><value>Измените фильтры или добавьте новый вопрос для тренировки.</value></data>
+  <data name="Empty_AddFirstCard" xml:space="preserve"><value>+ Добавить карточку</value></data>
+
+  <data name="Form_BackVault" xml:space="preserve"><value>← Назад к сниппетам</value></data>
+  <data name="Form_BackCards" xml:space="preserve"><value>← Назад к карточкам</value></data>
+  <data name="Form_Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Form_SaveSnippet" xml:space="preserve"><value>Сохранить сниппет</value></data>
+  <data name="Form_SaveChanges" xml:space="preserve"><value>Сохранить изменения</value></data>
+  <data name="Form_SaveQuestion" xml:space="preserve"><value>Сохранить вопрос</value></data>
+  <data name="Form_PinToTop" xml:space="preserve"><value>Закрепить наверху</value></data>
+  <data name="Form_NewSnippet" xml:space="preserve"><value>Новый сниппет кода</value></data>
+  <data name="Form_EditSnippet" xml:space="preserve"><value>Редактировать сниппет</value></data>
+  <data name="Form_NewQuestion" xml:space="preserve"><value>Новый вопрос к собеседованию</value></data>
+  <data name="Form_EditQuestion" xml:space="preserve"><value>Редактировать карточку</value></data>
+
+  <data name="Import_Title" xml:space="preserve"><value>Импорт базы JSON</value></data>
+  <data name="Import_Desc" xml:space="preserve"><value>Загрузите ранее экспортированный файл devvault-backup-*.json. Дубликаты пропускаются автоматически.</value></data>
+  <data name="Import_Submit" xml:space="preserve"><value>Импортировать</value></data>
+</root>

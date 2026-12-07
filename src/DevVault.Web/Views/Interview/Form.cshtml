@@ -1,0 +1,74 @@
+@model InterviewFormViewModel
+@{
+    var isEdit = Model.Id > 0;
+    ViewData["Title"] = isEdit ? L["Form_EditQuestion"] : L["Form_NewQuestion"];
+}
+
+<section class="form-shell">
+    <div class="form-header">
+        <div>
+            <h1>@(isEdit ? L["Form_EditQuestion"] : L["Form_NewQuestion"])</h1>
+            <p class="muted">@L["Interview_Subtitle"]</p>
+        </div>
+        <a asp-action="Index" class="btn btn-ghost">@L["Form_BackCards"]</a>
+    </div>
+
+    <form asp-action="@(isEdit ? "Edit" : "Create")" method="post" class="stack-form card-surface">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-grid-3">
+            <div class="form-group">
+                <label asp-for="Topic"></label>
+                <input asp-for="Topic" class="input-field" placeholder="e.g. C# & .NET, SQL, HTTP" />
+                <span asp-validation-for="Topic" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Difficulty"></label>
+                <select asp-for="Difficulty" asp-items="Html.GetEnumSelectList<DifficultyLevel>()" class="input-field"></select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Status"></label>
+                <select asp-for="Status" asp-items="Html.GetEnumSelectList<MasteryStatus>()" class="input-field"></select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="TopicRu"></label>
+            <input asp-for="TopicRu" class="input-field" placeholder="Тема на русском (необязательно)" />
+        </div>
+
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label asp-for="Question"></label>
+                <input asp-for="Question" class="input-field" placeholder="Question in English..." />
+                <span asp-validation-for="Question" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="QuestionRu"></label>
+                <input asp-for="QuestionRu" class="input-field" placeholder="Вопрос на русском (необязательно)..." />
+            </div>
+        </div>
+
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label asp-for="Answer"></label>
+                <textarea asp-for="Answer" rows="7" class="input-field" placeholder="Answer in English..."></textarea>
+                <span asp-validation-for="Answer" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="AnswerRu"></label>
+                <textarea asp-for="AnswerRu" rows="7" class="input-field" placeholder="Ответ на русском (необязательно)..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a asp-action="Index" class="btn btn-ghost">@L["Form_Cancel"]</a>
+            <button type="submit" class="btn btn-primary">@(isEdit ? L["Form_SaveChanges"] : L["Form_SaveQuestion"])</button>
+        </div>
+    </form>
+</section>

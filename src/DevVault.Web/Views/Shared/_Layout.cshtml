@@ -1,0 +1,93 @@
+@{
+    var currentCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var isRussian = string.Equals(currentCulture, "ru", StringComparison.OrdinalIgnoreCase);
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+}
+<!DOCTYPE html>
+<html lang="@(isRussian ? "ru" : "en")" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — DevVault</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body data-culture="@(isRussian ? "ru" : "en")"
+      data-label-show-answer="@L["Interview_ShowAnswer"]"
+      data-label-hide-answer="@L["Interview_HideAnswer"]"
+      data-label-copy="@L["Card_Copy"]"
+      data-label-copied="@L["Card_CopiedPrefix"]"
+      data-status-toreview="@L["Status_ToReview"]"
+      data-status-learning="@L["Status_Learning"]"
+      data-status-mastered="@L["Status_Mastered"]">
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" asp-controller="Interview" asp-action="Index">
+                <span class="brand-mark" aria-hidden="true">{ }</span>
+                <span>DevVault</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Interview" ? "active" : "")"
+                   asp-controller="Interview" asp-action="Index">@L["Nav_Interview"]</a>
+                <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Snippets" ? "active" : "")"
+                   asp-controller="Snippets" asp-action="Index">@L["Nav_Snippets"]</a>
+            </nav>
+
+            <div class="topbar-actions">
+                <form asp-controller="Localization" asp-action="SetLanguage" method="post" class="lang-switcher" aria-label="Language switcher">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <button type="submit" name="culture" value="en" class="lang-btn @(!isRussian ? "active" : "")">EN</button>
+                    <button type="submit" name="culture" value="ru" class="lang-btn @(isRussian ? "active" : "")">RU</button>
+                </form>
+
+                <a class="btn btn-ghost btn-sm" asp-controller="Snippets" asp-action="ExportJson" title="@L["Nav_Export"]">
+                    @L["Nav_Export"]
+                </a>
+                <button type="button" class="btn btn-ghost btn-sm" id="openImportModalBtn">@L["Nav_Import"]</button>
+                <button type="button" class="btn btn-icon" id="themeToggleBtn" title="Toggle theme" aria-label="Toggle light or dark theme">
+                    ◐
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        @if (TempData["Toast"] is string toastMsg)
+        {
+            <div class="server-toast" data-toast-message="@toastMsg"></div>
+        }
+        @RenderBody()
+    </main>
+
+    <div id="importModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2 id="importModalTitle">@L["Import_Title"]</h2>
+                <button type="button" class="btn btn-icon" id="closeImportModalBtn" aria-label="Close">✕</button>
+            </div>
+            <p class="muted">@L["Import_Desc"]</p>
+            <form asp-controller="Snippets" asp-action="ImportJson" method="post" enctype="multipart/form-data" class="stack-form">
+                @Html.AntiForgeryToken()
+                <input type="file" name="file" accept=".json,application/json" required class="input-field" />
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="cancelImportBtn">@L["Form_Cancel"]</button>
+                    <button type="submit" class="btn btn-primary">@L["Import_Submit"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>DevVault • ASP.NET Core MVC &amp; EF Core</span>
+            <span class="muted">@L["Footer_Right"]</span>
+        </div>
+    </footer>
+
+    <script src="~/js/vault.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,79 @@
+@model InterviewIndexViewModel
+@{
+    ViewData["Title"] = L["Nav_Interview"];
+}
+
+<section class="hero-bar">
+    <div>
+        <h1>@L["Interview_Heading"]</h1>
+        <p class="muted">@L["Interview_Subtitle"]</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">@L["Interview_NewBtn"]</a>
+</section>
+
+<section class="stats-row">
+    <div class="stat-card">
+        <span class="stat-label">@L["Stat_TotalCards"]</span>
+        <strong class="stat-value">@Model.TotalCards</strong>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">@L["Stat_Mastered"]</span>
+        <strong class="stat-value accent" id="masteredCountStat">@Model.MasteredCount</strong>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">@L["Stat_ToReview"]</span>
+        <strong class="stat-value warn" id="toReviewCountStat">@Model.ToReviewCount</strong>
+    </div>
+</section>
+
+<section class="filter-panel">
+    <form id="interviewFilterForm" method="get" asp-action="Index" class="filter-controls">
+        <input type="search"
+               id="interviewSearchInput"
+               name="search"
+               value="@Model.Filter.Search"
+               placeholder="@L["Filter_SearchInterview"]"
+               class="input-field search-input"
+               autocomplete="off" />
+
+        <select id="interviewTopicSelect" name="topic" class="input-field">
+            <option value="">@L["Filter_AllTopics"]</option>
+            @foreach (var topic in Model.Topics)
+            {
+                <option value="@topic" selected="@(string.Equals(Model.Filter.Topic, topic, StringComparison.OrdinalIgnoreCase))">
+                    @topic
+                </option>
+            }
+        </select>
+
+        <select id="interviewDifficultySelect" name="difficulty" class="input-field">
+            <option value="">@L["Filter_AllLevels"]</option>
+            @foreach (DifficultyLevel level in Enum.GetValues<DifficultyLevel>())
+            {
+                <option value="@((int)level)" selected="@(Model.Filter.Difficulty == level)">@level</option>
+            }
+        </select>
+
+        <select id="interviewStatusSelect" name="status" class="input-field">
+            <option value="">@L["Filter_AllProgress"]</option>
+            @foreach (MasteryStatus st in Enum.GetValues<MasteryStatus>())
+            {
+                <option value="@((int)st)" selected="@(Model.Filter.Status == st)">@FormatStatus(st)</option>
+            }
+        </select>
+    </form>
+</section>
+
+<section id="interviewListContainer">
+    @await Html.PartialAsync("_CardListPartial", Model.Cards)
+</section>
+
+@functions {
+    private string FormatStatus(MasteryStatus status) => status switch
+    {
+        MasteryStatus.ToReview => L["Status_ToReview"].Value,
+        MasteryStatus.Learning => L["Status_Learning"].Value,
+        MasteryStatus.Mastered => L["Status_Mastered"].Value,
+        _ => status.ToString()
+    };
+}
