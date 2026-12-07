@@ -1,0 +1,79 @@
+@model IReadOnlyList<InterviewCard>
+@{
+    var isRussian = string.Equals(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName, "ru", StringComparison.OrdinalIgnoreCase);
+}
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <h3>@L["Empty_InterviewTitle"]</h3>
+        <p class="muted">@L["Empty_InterviewDesc"]</p>
+        <a class="btn btn-primary" asp-controller="Interview" asp-action="Create">@L["Empty_AddFirstCard"]</a>
+    </div>
+}
+else
+{
+    <div class="interview-grid">
+        @foreach (var card in Model)
+        {
+            var hasRu = !string.IsNullOrWhiteSpace(card.AnswerRu) || !string.IsNullOrWhiteSpace(card.QuestionRu);
+            var activeLang = isRussian && hasRu ? "ru" : "en";
+
+            <article class="interview-card"
+                     data-card-id="@card.Id"
+                     data-card-lang="@activeLang"
+                     data-topic-en="@card.Topic"
+                     data-topic-ru="@(card.TopicRu ?? card.Topic)"
+                     data-q-en="@card.Question"
+                     data-q-ru="@(card.QuestionRu ?? card.Question)"
+                     data-a-en="@card.Answer"
+                     data-a-ru="@(card.AnswerRu ?? card.Answer)">
+                <div class="card-top">
+                    <div class="card-badges">
+                        <span class="topic-badge js-card-topic">@card.GetTopic(isRussian)</span>
+                        <span class="diff-badge diff-@card.Difficulty.ToString().ToLowerInvariant()">@card.Difficulty</span>
+                        <button type="button"
+                                class="status-pill status-@card.Status.ToString().ToLowerInvariant() js-cycle-status"
+                                data-id="@card.Id"
+                                title="@(isRussian ? "Нажмите, чтобы переключить статус: Повторить → В процессе → Изучено" : "Click to cycle status: To Review → Learning → Mastered")">
+                            ↻ @FormatStatus(card.Status)
+                        </button>
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-ghost btn-xs" asp-controller="Interview" asp-action="Edit" asp-route-id="@card.Id">@L["Card_Edit"]</a>
+                        <form asp-controller="Interview" asp-action="Delete" asp-route-id="@card.Id" method="post" class="inline-form" onsubmit="return confirm('Delete this card?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-danger-ghost btn-xs">@L["Card_Delete"]</button>
+                        </form>
+                    </div>
+                </div>
+
+                <h3 class="interview-question js-card-question">@card.GetQuestion(isRussian)</h3>
+
+                <div class="answer-panel hidden">
+                    <p class="js-card-answer">@card.GetAnswer(isRussian)</p>
+                </div>
+
+                <div class="card-footer-row">
+                    @if (hasRu)
+                    {
+                        <button type="button" class="btn btn-ghost btn-xs js-flip-card-lang" title="Switch this card between EN and RU">
+                            @(activeLang == "ru" ? "RU → EN" : "EN → RU")
+                        </button>
+                    }
+                    <button type="button" class="btn btn-ghost btn-sm js-toggle-answer">@L["Interview_ShowAnswer"]</button>
+                </div>
+            </article>
+        }
+    </div>
+}
+
+@functions {
+    private string FormatStatus(MasteryStatus status) => status switch
+    {
+        MasteryStatus.ToReview => L["Status_ToReview"].Value,
+        MasteryStatus.Learning => L["Status_Learning"].Value,
+        MasteryStatus.Mastered => L["Status_Mastered"].Value,
+        _ => status.ToString()
+    };
+}

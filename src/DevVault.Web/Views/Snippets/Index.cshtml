@@ -1,0 +1,69 @@
+@model VaultIndexViewModel
+@{
+    ViewData["Title"] = L["Nav_Snippets"];
+}
+
+<section class="hero-bar">
+    <div>
+        <h1>@L["Snippets_Heading"]</h1>
+        <p class="muted">@L["Snippets_Subtitle"]</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">@L["Snippets_NewBtn"]</a>
+</section>
+
+<section class="stats-row">
+    <div class="stat-card">
+        <span class="stat-label">@L["Stat_TotalSnippets"]</span>
+        <strong class="stat-value">@Model.TotalSnippets</strong>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">@L["Stat_Pinned"]</span>
+        <strong class="stat-value accent" id="pinnedSnippetsStat">@Model.PinnedSnippets</strong>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">@L["Stat_QuickCopies"]</span>
+        <strong class="stat-value" id="totalCopiesStat">@Model.TotalCopies</strong>
+    </div>
+</section>
+
+<section class="filter-panel">
+    <form id="snippetFilterForm" method="get" asp-action="Index" class="filter-controls">
+        <input type="search"
+               id="snippetSearchInput"
+               name="search"
+               value="@Model.Filter.Search"
+               placeholder="@L["Filter_SearchSnippets"]"
+               class="input-field search-input"
+               autocomplete="off" />
+
+        <select id="snippetLanguageSelect" name="language" class="input-field">
+            <option value="">@L["Filter_AllLanguages"]</option>
+            @foreach (SnippetLanguage lang in Enum.GetValues<SnippetLanguage>())
+            {
+                var count = Model.LanguageCounts.GetValueOrDefault(lang, 0);
+                <option value="@((int)lang)" selected="@(Model.Filter.Language == lang)">
+                    @lang (@count)
+                </option>
+            }
+        </select>
+
+        <select id="snippetTagSelect" name="tag" class="input-field">
+            <option value="">@L["Filter_AllTags"]</option>
+            @foreach (var tag in Model.AllTags)
+            {
+                <option value="@tag" selected="@(string.Equals(Model.Filter.Tag, tag, StringComparison.OrdinalIgnoreCase))">
+                    #@tag
+                </option>
+            }
+        </select>
+
+        <label class="checkbox-pill">
+            <input type="checkbox" id="snippetPinnedCheckbox" name="pinnedOnly" value="true" checked="@Model.Filter.PinnedOnly" />
+            <span>@L["Filter_PinnedOnly"]</span>
+        </label>
+    </form>
+</section>
+
+<section id="snippetGridContainer">
+    @await Html.PartialAsync("_SnippetGridPartial", Model.Snippets)
+</section>

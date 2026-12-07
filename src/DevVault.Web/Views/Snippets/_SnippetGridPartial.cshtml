@@ -1,0 +1,84 @@
+@model IReadOnlyList<Snippet>
+@{
+    var isRussian = string.Equals(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName, "ru", StringComparison.OrdinalIgnoreCase);
+}
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <h3>@L["Empty_SnippetsTitle"]</h3>
+        <p class="muted">@L["Empty_SnippetsDesc"]</p>
+        <a class="btn btn-primary" asp-controller="Snippets" asp-action="Create">@L["Empty_AddFirstSnippet"]</a>
+    </div>
+}
+else
+{
+    <div class="snippet-grid">
+        @foreach (var item in Model)
+        {
+            var desc = item.GetDescription(isRussian);
+            <article class="snippet-card @(item.IsPinned ? "is-pinned" : "")" data-snippet-id="@item.Id">
+                <div class="card-top">
+                    <div class="card-badges">
+                        <span class="lang-badge lang-@item.Language.ToString().ToLowerInvariant()">@FormatLanguage(item.Language)</span>
+                        @if (item.IsPinned)
+                        {
+                            <span class="pin-indicator">@L["Card_Pinned"]</span>
+                        }
+                    </div>
+                    <div class="card-actions">
+                        <button type="button"
+                                class="btn btn-icon js-toggle-pin @(item.IsPinned ? "is-pinned" : "")"
+                                data-id="@item.Id"
+                                title="@L["Form_PinToTop"]"
+                                aria-label="@L["Form_PinToTop"]">
+                            @(item.IsPinned ? "★" : "☆")
+                        </button>
+                        <a class="btn btn-ghost btn-xs" asp-controller="Snippets" asp-action="Edit" asp-route-id="@item.Id">@L["Card_Edit"]</a>
+                        <form asp-controller="Snippets" asp-action="Delete" asp-route-id="@item.Id" method="post" class="inline-form" onsubmit="return confirm('Delete this snippet?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-danger-ghost btn-xs">@L["Card_Delete"]</button>
+                        </form>
+                    </div>
+                </div>
+
+                <h3 class="card-title">@item.Title</h3>
+                @if (!string.IsNullOrWhiteSpace(desc))
+                {
+                    <p class="card-desc">@desc</p>
+                }
+
+                <div class="code-box">
+                    <div class="code-toolbar">
+                        <span class="copy-counter" data-copy-counter="@item.Id">@L["Card_CopiedPrefix"] @item.CopyCount×</span>
+                        <button type="button" class="btn btn-copy js-copy-code" data-id="@item.Id">@L["Card_Copy"]</button>
+                    </div>
+                    <pre class="code-pre"><code class="js-highlight" data-lang="@item.Language.ToString().ToLowerInvariant()">@item.Code</code></pre>
+                </div>
+
+                @if (item.GetTags().Any())
+                {
+                    <div class="tag-row">
+                        @foreach (var tag in item.GetTags())
+                        {
+                            <button type="button" class="tag-chip js-tag-filter" data-tag="@tag">#@tag</button>
+                        }
+                    </div>
+                }
+            </article>
+        }
+    </div>
+}
+
+@functions {
+    private static string FormatLanguage(SnippetLanguage lang) => lang switch
+    {
+        SnippetLanguage.CSharp => "C#",
+        SnippetLanguage.Sql => "SQL",
+        SnippetLanguage.JavaScript => "JavaScript",
+        SnippetLanguage.HtmlCss => "HTML / CSS",
+        SnippetLanguage.Docker => "Docker",
+        SnippetLanguage.Git => "Git",
+        _ => lang.ToString()
+    };
+}

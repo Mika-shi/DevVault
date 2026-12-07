@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Snippets" xml:space="preserve"><value>Code Snippets</value></data>
+  <data name="Nav_Interview" xml:space="preserve"><value>Interview Prep</value></data>
+  <data name="Nav_Export" xml:space="preserve"><value>Export JSON</value></data>
+  <data name="Nav_Import" xml:space="preserve"><value>Import</value></data>
+  <data name="Footer_Right" xml:space="preserve"><value>Personal Snippets &amp; Interview Knowledge Base</value></data>
+
+  <data name="Snippets_Heading" xml:space="preserve"><value>Code Snippets Vault</value></data>
+  <data name="Snippets_Subtitle" xml:space="preserve"><value>Save, search, pin, and copy your reusable C#, SQL, JavaScript, and DevOps building blocks.</value></data>
+  <data name="Snippets_NewBtn" xml:space="preserve"><value>+ New Snippet</value></data>
+  <data name="Stat_TotalSnippets" xml:space="preserve"><value>Total Snippets</value></data>
+  <data name="Stat_Pinned" xml:space="preserve"><value>Pinned</value></data>
+  <data name="Stat_QuickCopies" xml:space="preserve"><value>Quick Copies</value></data>
+  <data name="Filter_SearchSnippets" xml:space="preserve"><value>Search by title, code, description, or tag...</value></data>
+  <data name="Filter_AllLanguages" xml:space="preserve"><value>All Languages</value></data>
+  <data name="Filter_AllTags" xml:space="preserve"><value>All Tags</value></data>
+  <data name="Filter_PinnedOnly" xml:space="preserve"><value>Pinned only</value></data>
+
+  <data name="Card_Pinned" xml:space="preserve"><value>Pinned</value></data>
+  <data name="Card_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Card_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Card_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Card_CopiedPrefix" xml:space="preserve"><value>Copied</value></data>
+  <data name="Empty_SnippetsTitle" xml:space="preserve"><value>No snippets matched your filter</value></data>
+  <data name="Empty_SnippetsDesc" xml:space="preserve"><value>Try clearing your search or add a new reusable snippet.</value></data>
+  <data name="Empty_AddFirstSnippet" xml:space="preserve"><value>+ Add First Snippet</value></data>
+
+  <data name="Interview_Heading" xml:space="preserve"><value>Interview Prep Flashcards</value></data>
+  <data name="Interview_Subtitle" xml:space="preserve"><value>Practice core C#, .NET, EF Core, SQL, and Web questions with instant answer reveal and EN/RU toggle.</value></data>
+  <data name="Interview_NewBtn" xml:space="preserve"><value>+ New Question</value></data>
+  <data name="Stat_TotalCards" xml:space="preserve"><value>Total Cards</value></data>
+  <data name="Stat_Mastered" xml:space="preserve"><value>Mastered</value></data>
+  <data name="Stat_ToReview" xml:space="preserve"><value>To Review</value></data>
+  <data name="Filter_SearchInterview" xml:space="preserve"><value>Search interview questions or answers...</value></data>
+  <data name="Filter_AllTopics" xml:space="preserve"><value>All Topics</value></data>
+  <data name="Filter_AllLevels" xml:space="preserve"><value>All Levels</value></data>
+  <data name="Filter_AllProgress" xml:space="preserve"><value>All Progress</value></data>
+  <data name="Interview_ShowAnswer" xml:space="preserve"><value>Show Answer</value></data>
+  <data name="Interview_HideAnswer" xml:space="preserve"><value>Hide Answer</value></data>
+  <data name="Status_ToReview" xml:space="preserve"><value>To Review</value></data>
+  <data name="Status_Learning" xml:space="preserve"><value>Learning</value></data>
+  <data name="Status_Mastered" xml:space="preserve"><value>Mastered</value></data>
+  <data name="Empty_InterviewTitle" xml:space="preserve"><value>No interview cards matched your filter</value></data>
+  <data name="Empty_InterviewDesc" xml:space="preserve"><value>Adjust filters or add a new question card to practice.</value></data>
+  <data name="Empty_AddFirstCard" xml:space="preserve"><value>+ Add Question Card</value></data>
+
+  <data name="Form_BackVault" xml:space="preserve"><value>← Back to Vault</value></data>
+  <data name="Form_BackCards" xml:space="preserve"><value>← Back to Cards</value></data>
+  <data name="Form_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Form_SaveSnippet" xml:space="preserve"><value>Save Snippet</value></data>
+  <data name="Form_SaveChanges" xml:space="preserve"><value>Save Changes</value></data>
+  <data name="Form_SaveQuestion" xml:space="preserve"><value>Save Question</value></data>
+  <data name="Form_PinToTop" xml:space="preserve"><value>Pin snippet to top</value></data>
+  <data name="Form_NewSnippet" xml:space="preserve"><value>New Code Snippet</value></data>
+  <data name="Form_EditSnippet" xml:space="preserve"><value>Edit Snippet</value></data>
+  <data name="Form_NewQuestion" xml:space="preserve"><value>New Interview Question</value></data>
+  <data name="Form_EditQuestion" xml:space="preserve"><value>Edit Question Card</value></data>
+
+  <data name="Import_Title" xml:space="preserve"><value>Import Vault JSON</value></data>
+  <data name="Import_Desc" xml:space="preserve"><value>Upload a previously exported devvault-backup-*.json file. Existing titles/questions are skipped automatically.</value></data>
+  <data name="Import_Submit" xml:space="preserve"><value>Import Backup</value></data>
+</root>
